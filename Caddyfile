@@ -1,0 +1,6 @@
+giftexchanger.org {
+    root * /app/staticfiles
+    file_server
+
+    reverse_proxy django:8000
+}

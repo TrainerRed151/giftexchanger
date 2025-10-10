@@ -1,0 +1,31 @@
+name: giftexchanger
+
+services:
+  django:
+    build: .
+    restart: unless-stopped
+    environment:
+      - DJANGO_SETTINGS_MODULE=giftexchanger.settings.prod
+    volumes:
+      - ./db:/app/db
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./staticfiles:/app/staticfiles
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - django
+
+volumes:
+  caddy_data:
+  caddy_config:
+

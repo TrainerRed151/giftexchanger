@@ -42,7 +42,7 @@ Thumbs.db
 ## local settings, static and tmp folders ##
 local_settings.py
 /tmp
-/static
+staticfiles/
 
 ## virtual environments ##
 venv
