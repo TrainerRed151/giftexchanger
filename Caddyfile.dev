@@ -1,0 +1,14 @@
+localhost {
+    handle_path /static/* {
+        root * /static
+        file_server
+    }
+
+    reverse_proxy django:8000 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+        header_up Host {host}
+    }
+
+    tls internal
+}

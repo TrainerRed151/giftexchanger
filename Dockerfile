@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
-ENV DJANGO_SETTINGS_MODULE=giftexchanger.settings.prod
+ENV DJANGO_SETTINGS_MODULE=giftexchanger.settings.dev
 
 WORKDIR /app
 
@@ -13,7 +13,6 @@ RUN pip install --upgrade pip --no-cache-dir \
 COPY . .
 
 RUN python manage.py collectstatic --no-input
-RUN python manage.py migrate
 
 EXPOSE 8000
 

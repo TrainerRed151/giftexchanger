@@ -8,6 +8,7 @@ services:
       - DJANGO_SETTINGS_MODULE=giftexchanger.settings.prod
     volumes:
       - ./db:/app/db
+      - static_files:/app/staticfiles
     expose:
       - "8000"
 
@@ -19,13 +20,14 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
-      - ./staticfiles:/app/staticfiles
+      - static_files:/static
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
       - django
 
 volumes:
+  static_files:
   caddy_data:
   caddy_config:
 

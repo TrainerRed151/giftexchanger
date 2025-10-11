@@ -1,0 +1,31 @@
+name: giftexchanger-dev
+
+services:
+  django:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./db:/app/db
+      - static_files:/app/staticfiles
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile.dev:/etc/caddy/Caddyfile
+      - static_files:/static
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - django
+
+volumes:
+  static_files:
+  caddy_data:
+  caddy_config:
+

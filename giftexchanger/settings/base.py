@@ -119,8 +119,7 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']  # source static files
-STATIC_ROOT = 'staticfiles'    # collected by collectstatic
-
+STATIC_ROOT = BASE_DIR / 'staticfiles'    # collected by collectstatic
 
 
 # Default primary key field type
@@ -132,3 +131,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Login settings
 
 LOGIN_REDIRECT_URL = 'party_view'
+
+
+# reverse proxy settings
+
+USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
